@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 80
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    volumes:
+      - ./secrets:/app/secrets:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
